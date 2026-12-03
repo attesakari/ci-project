@@ -1,4 +1,3 @@
-// Words
 import { expect, AssertionError } from "chai"
 import words from "../src/words.js"
 
@@ -16,4 +15,13 @@ describe("words.js test", () => {
         expect(words("12.30 ruokatauko kaikilla!")).to.deep.equal(["12","30", "ruokatauko", "kaikilla"])
     })
 
+    it("Should return empty array",()=>
+    {
+        expect(words("",/[]/)).to.deep.equal([])
+    })
+
+    it("Should return words with special",()=>
+    {
+        expect(words("École d'ingeniour",/[^\s]+/g)).to.deep.equal(["École", "d'ingeniour"])
+    })
 })

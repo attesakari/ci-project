@@ -1,51 +1,21 @@
-// Oskari
-// Tarvitsee vain testata oikea toiminta, koska voidaan olettaa että kirjastot hoitavat virhetilanteet
-
 import { expect, AssertionError } from "chai"
-import baseDifference from './.internal/baseDifference.js'
-import baseFlatten from './.internal/baseFlatten.js'
-import isArrayLikeObject from './isArrayLikeObject.js'
 import difference from "../src/difference.js"
 
+
+// We can trust that the internal library handles non array inputs so we can just test if it works the intended way
 describe("difference.js",()=>{
-  it("Should return array with difference between given numbers",()=>{
-    expect(difference([1,2])).to.deep.equal([1]);
+  it("Should return an array with numbers not found in the other arrays",()=>{
+    expect(difference([1, 2], [3, 4], [1, 5])).to.deep.equal([2]);
   })
+
+
+  it("Should return an empty array while identical arrays",()=>{
+    expect(difference([1, 2, 3], [1, 2, 3])).to.deep.equal([]);
+  })
+
+  it("Should return error with non array object",()=>{
+    expect(difference(1248)).to.deep.equal([]);
+  })
+
 })
 
-
-
-
-/*
-import baseDifference from './.internal/baseDifference.js'
-import baseFlatten from './.internal/baseFlatten.js'
-import isArrayLikeObject from './isArrayLikeObject.js'
-*/
-/**
- * Creates an array of `array` values not included in the other given arrays
- * using [`SameValueZero`](http://ecma-international.org/ecma-262/7.0/#sec-samevaluezero)
- * for equality comparisons. The order and references of result values are
- * determined by the first array.
- *
- * **Note:** Unlike `pullAll`, this method returns a new array.
- *
- * @since 0.1.0
- * @category Array
- * @param {Array} array The array to inspect.
- * @param {...Array} [values] The values to exclude.
- * @returns {Array} Returns the new array of filtered values.
- * @see union, unionBy, unionWith, without, xor, xorBy, xorWith,
- * @example
- *
- * difference([2, 1], [2, 3])
- * // => [1]
- */
-/*
-function difference(array, ...values) {
-  return isArrayLikeObject(array)
-    ? baseDifference(array, baseFlatten(values, 1, isArrayLikeObject, true))
-    : []
-}
-
-export default difference
-*/
