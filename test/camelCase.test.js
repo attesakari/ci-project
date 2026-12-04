@@ -9,12 +9,25 @@ import camelCase from "../src/camelcase.js"
 // Extensive test cases for camelCase.js
 
 describe("camelCase.js",()=>{
+
+
+    // Phase 1 preplanned tests
+    it("Should convert string to camelCase. IE combine two words and have capital letter in between",()=>{
+        expect(camelCase("Foo Bar")).to.equal(" fooBar")
+    })
+
+    it("Should combine numbers but leave them be otherwise",()=>{
+        expect(camelCase("123")).to.equal(" 123")
+    })
+
+
+    // Phase 2 tests
     it("Should combine words to one with a capital letter dividing them",()=>{
         expect(camelCase("NEW TEST")).to.equal(" newTest")
     })
 
-    it("Should handle an all caps word",()=>{
-        expect(camelCase("BINGO")).to.equal(" bingo")
+    it("Should handle a mixed letter word word",()=>{
+        expect(camelCase("BinGo")).to.equal(" bingo")
     })
 
     it("Should return nothing with nothing",()=>{

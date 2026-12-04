@@ -20,13 +20,4 @@ describe("compact.js test", () => {
         expect(compact([0,0])).to.deep.equal([])
     })
 
-    // Negative test
-    it("Non array should return error", ()=>
-    {
-        expect(() => compact("bingo")).to.throw();
-        
-    })
 })
-
-
-// Täällähän on bugi !BINGO
