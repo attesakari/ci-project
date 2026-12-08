@@ -1,5 +1,5 @@
 import { expect, AssertionError } from "chai"
-import camelCase from "../src/camelcase.js"
+import camelCase from "../src/camelCase.js"
 
 
 
