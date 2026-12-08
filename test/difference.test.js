@@ -13,8 +13,16 @@ describe("difference.js",()=>{
     expect(difference([1, 2, 3], [1, 2, 3])).to.deep.equal([]);
   })
 
-  it("Should return error with non array object",()=>{
+  it("Should return nothing with non array object",()=>{
     expect(difference(1248)).to.deep.equal([]);
+  })
+
+  it("Should return an empty array when first array is empty", () => {
+    expect(difference([], [1, 2, 3])).to.deep.equal([]);
+  })
+
+  it("Should remove values found in multiple arrays", () => {
+    expect(difference([1, 2, 3, 4], [1, 2], [3])).to.deep.equal([4]);
   })
 
 })
